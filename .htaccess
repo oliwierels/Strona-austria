@@ -1,5 +1,22 @@
 RewriteEngine On
 
+# 33bots.se (Schweden, Alias-Domain auf demselben Hosting) – die schwedische Seite liegt in /sv/.
+# Diese Regeln stehen vor den 33bots.at-Regeln, damit 33bots.se nie auf 33bots.at umgeleitet wird.
+RewriteCond %{HTTP_HOST} ^www\.33bots\.se$ [NC]
+RewriteRule ^(.*)$ https://33bots.se/$1 [L,R=301]
+RewriteCond %{HTTP_HOST} ^33bots\.se$ [NC]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://33bots.se/$1 [L,R=301]
+RewriteCond %{HTTP_HOST} ^33bots\.se$ [NC]
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://33bots.se/ [L,R=301]
+RewriteCond %{HTTP_HOST} ^33bots\.se$ [NC]
+RewriteRule ^(sitemap\.xml|robots\.txt)$ /sv/$1 [L]
+RewriteCond %{HTTP_HOST} ^33bots\.se$ [NC]
+RewriteCond %{REQUEST_URI} !^/sv/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ /sv/$1 [L]
+
 # 33bots.at wurde bis 2026-09 über GitHub Pages veröffentlicht, die Domain zeigt aber
 # auf gewöhnliches Hosting (LiteSpeed). Änderungen aus dem Repository kamen deshalb
 # nirgends an. Seit der Umstellung auf den Server-Pull gilt diese Datei — vorher hatte
