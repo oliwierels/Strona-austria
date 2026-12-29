@@ -327,6 +327,40 @@ jobs:
             } >> $GITHUB_STEP_SUMMARY
           fi
 
+      # Kontrola żywej strony tak, jak widzą ją roboty: ten sam tytuł co w repozytorium, kod 200,
+      # canonical, brak noindex (także w nagłówku X-Robots-Tag). Każdy adres z mapy witryny.
+      - name: Sprawdź żywe podstrony
+        run: |
+          python3 - <<'PY'
+          import re, sys, time, urllib.error, urllib.request
+          BOTY = {'zwykły': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/130 Safari/537.36',
+                  'Googlebot': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+                  'Bingbot': 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+                  'Facebook': 'facebookexternalhit/1.1', 'GPTBot': 'GPTBot/1.2'}
+          def pobierz(u, ua):
+              z = urllib.request.Request(u, headers={'User-Agent': ua})
+              try:
+                  with urllib.request.urlopen(z, timeout=30) as o: return o.status, o.headers, o.read().decode('utf-8', 'replace')
+              except urllib.error.HTTPError as e: return e.code, e.headers, e.read().decode('utf-8', 'replace')
+          tytul = lambda t: (re.search(r'<title>(.*?)</title>', t, re.S) or [0, ''])[1].strip()
+          mapa = open('sitemap.xml', encoding='utf-8').read()
+          adresy = re.findall(r'<loc>([^<]+)</loc>', mapa); zle = []
+          for nazwa, ua in BOTY.items():
+              kod, h, t = pobierz(adresy[0], ua)
+              print(f'{nazwa}: HTTP {kod}, {len(t)} znaków, tytuł: {tytul(t)[:60]!r}, X-Robots-Tag: {h.get("X-Robots-Tag")}')
+          for u in adresy:
+              plik = u.split('/', 3)[3] or 'index.html'
+              try: kod, h, t = pobierz(u, BOTY['Googlebot'])
+              except Exception as e: zle.append(f'{u}: {e}'); continue
+              if kod != 200: zle.append(f'{u}: HTTP {kod}'); continue
+              if tytul(t) != tytul(open(plik, encoding='utf-8').read()): zle.append(f'{u}: inny tytuł niż w repozytorium')
+              if re.search(r'<meta[^>]+name="robots"[^>]+noindex', t) or 'noindex' in (h.get('X-Robots-Tag') or ''): zle.append(f'{u}: noindex')
+              if not re.search(r'rel="canonical"[^>]*href="' + re.escape(u) + '"', t): zle.append(f'{u}: canonical')
+              time.sleep(0.05)
+          print(f'Sprawdzone adresy: {len(adresy)}, błędy: {len(zle)}'); print('\n'.join(zle[:40]))
+          sys.exit(1 if zle else 0)
+          PY
+
       - name: Spakuj stronę do publikacji
         if: ${{ vars.PAGES_PRZEZ_ACTIONS == 'tak' }}
         uses: actions/upload-pages-artifact@v3
