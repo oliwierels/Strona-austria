@@ -2,11 +2,24 @@
 <html lang="de-AT">
 <head>
   <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-MR7R7CJ3');</script>
+<script>
+  (function (w, d, s, l, i) {
+    var started = false;
+    function loadGTM() {
+      if (started) return; started = true;
+      w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0], j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    }
+    if (d.readyState === 'complete') loadGTM();
+    else w.addEventListener('load', loadGTM, { once: true });
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (e) {
+      w.addEventListener(e, loadGTM, { once: true, passive: true });
+    });
+  })(window, document, 'script', 'dataLayer', 'GTM-MR7R7CJ3');
+</script>
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://serve.albacross.com https://*.albacross.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.google.pl https://www.google.at https://www.google.de https://*.doubleclick.net https://www.googleadservices.com https://*.albacross.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://formspree.io https://www.google-analytics.com https://*.albacross.com https://serve.albacross.com https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://www.google.pl https://www.google.at https://www.google.de https://*.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com; frame-src https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com https://gdansk.tvp.pl https://*.doubleclick.net; media-src 'self'; form-action 'self' https://formspree.io; base-uri 'self'" data-sicherheit />
@@ -45,8 +58,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script>history.scrollRestoration = 'manual';</script>
 
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk-latin-wght-normal.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" />
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="css/site.css?v=eec9cc1b" />
+<link rel="stylesheet" href="css/site.css?v=48f7ddfb" />
 <link rel="stylesheet" href="css/glowna.css?v=7327e8d5" />
 <style>.przeglad{grid-column:6 / -1;display:grid;gap:48px}.przeglad__h{margin:0 0 20px;font:500 .8125rem/1.4 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}.przeglad__lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}.przeglad__lista a{display:inline-block;padding-block:4px;color:var(--text);font-size:1.0625rem;line-height:1.4;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--text-2)}.przeglad__lista a:hover{text-decoration-color:currentColor}.przeglad__lista a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.przeglad__lista span{display:block;margin-top:4px;color:var(--text-2);font-size:.9375rem;line-height:1.5}.przeglad__lead{margin:0;color:var(--text-2);font-size:1.0625rem;line-height:1.6;max-width:34ch}@media (max-width:1023px){.przeglad{grid-column:1 / -1}}@media (max-width:640px){.przeglad__lista{grid-template-columns:1fr}}</style>
 <style>.cs__foto--pion{grid-column:8 / -1}.cs__foto--pion img{aspect-ratio:4 / 5;object-fit:cover;object-position:50% 35%}@media (max-width:1023px){.cs__foto--pion{grid-column:1 / -1;max-width:480px}}</style>
@@ -227,7 +241,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
   <figure class="hero__media" id="heroMedia">
-    <img src="realizacja-gala-wsrod-gosci.jpg" alt="Humanoider Roboter unter den Gästen einer Gala" fetchpriority="high" decoding="async" width="900" height="1200">
+    <img src="realizacja-gala-wsrod-gosci.jpg" srcset="realizacja-gala-wsrod-gosci-400.webp 400w, realizacja-gala-wsrod-gosci-760.webp 760w, realizacja-gala-wsrod-gosci.webp 900w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Humanoider Roboter unter den Gästen einer Gala" fetchpriority="high" decoding="async" width="900" height="1200">
     <figcaption class="hero__podpis">
       <span class="label" id="heroLicznik">01 / 06</span>
       <span class="hero__opis" id="heroOpis"><b>Dresdner Schlössernacht</b> · Dresden</span>
@@ -934,12 +948,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   const pokazSlajd = async (n) => {
     const s = SLAJDY[n];
     const wstepnie = new Image();
-    wstepnie.src = s.src;
+    const zestaw = s.src.replace(/^(.*)\.jpg$/, "$1-400.webp 400w, $1-760.webp 760w, $1.webp 900w");
+    wstepnie.sizes = heroImg.sizes; wstepnie.srcset = zestaw; wstepnie.src = s.src;
     try { await wstepnie.decode(); } catch (e) { }
     heroImg.classList.add('znika');
     await new Promise((r) => setTimeout(r, reduce ? 0 : 400));
     heroImg.removeAttribute('fetchpriority');
-    heroImg.src = s.src; heroImg.alt = s.alt;
+    heroImg.srcset = zestaw; heroImg.src = s.src; heroImg.alt = s.alt;
     heroImg.removeAttribute('width'); heroImg.removeAttribute('height');
     heroLicznik.textContent = `${nr(n + 1)} / ${nr(SLAJDY.length)}`;
     heroOpis.replaceChildren(Object.assign(document.createElement('b'), { textContent: s.klient }), ` · ${s.gdzie}`);
